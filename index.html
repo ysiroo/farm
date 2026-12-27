@@ -1,0 +1,100 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AgriGrow Indonesia</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial;background:#f4f7f0;color:#17351b}
+header{background:#2e7d32;color:#fff;padding:14px 20px;position:sticky;top:0;z-index:5}
+.hero{position:relative}.hero img{width:100%;height:min(52vh,460px);object-fit:cover;display:block}
+.hero div{position:absolute;inset:auto 0 0;padding:24px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.65))}
+main{max-width:1180px;margin:auto;padding:18px 16px 90px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:#fff;border-radius:16px;padding:16px;box-shadow:0 2px 10px #0001}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px}
+button{background:#2e7d32;color:#fff;border:0;padding:11px 16px;border-radius:10px;cursor:pointer;min-height:44px}
+input,select{width:100%;padding:11px;margin:6px 0 12px;border:1px solid #bbb;border-radius:10px}
+.harga{font-size:22px;font-weight:800;color:#2e7d32}.kecil{color:#666;font-size:13px}
+@media(max-width:640px){.grid{grid-template-columns:1fr}main{padding:14px 14px 80px}}
+</style></head><body>
+<header><b>🌱 AgriGrow</b> &nbsp; Cuaca · Komoditi · Harga Pasar</header>
+<section class="hero"><img src="assets/hero-sawah.webp" alt="Petani di sawah terasering Indonesia">
+<div><h1>Tumbuh Lebih Cerdas, Bertani Lebih Baik</h1><p id="lokasi">Mendeteksi lokasi...</p></div></section>
+<main>
+<h2>Cuaca di Lokasi Anda</h2><div class="card" id="cuaca">Memuat cuaca Open-Meteo...</div>
+<h2>Komoditi Tren Indonesia</h2><div class="grid" id="komoditi"></div>
+<h2>Harga Pasar</h2><p class="kecil" id="sumberHarga">Memuat dari Spreadsheet via GAS...</p>
+<div class="grid" id="harga"></div>
+<h2>Perbarui Harga Lokal</h2><div class="card">
+<label>Komoditi</label><input id="fKomoditi" placeholder="cth: Gabah Kering Panen (GKP)">
+<label>Harga Rp/kg</label><input id="fHarga" type="number" min="1" placeholder="6500">
+<label>Lokasi</label><input id="fLokasi" placeholder="cth: Jember">
+<button onclick="kirimHarga()">Simpan ke Spreadsheet</button> <span id="status"></span></div>
+<h2>Tambah Lahan Saya</h2><div class="card">
+<label>Komoditi</label><select id="lKomoditi"><option>Padi</option><option>Cabai Merah</option><option>Bawang Merah</option><option>Jagung</option><option>Kopi Robusta</option><option>Kakao</option></select>
+<label>Tanggal Tanam</label><input id="lTanggal" type="date">
+<label>Luas (ha)</label><input id="lLuas" type="number" step="0.01" min="0.01" placeholder="0.5">
+<button onclick="kirimLahan()">Simpan Lahan ke Spreadsheet</button> <span id="statusLahan"></span></div>
+</main>
+<script src="config.js"></script><script src="api.js"></script>
+<script>
+const KOMODITI=[["Padi","assets/padi.webp","Kebutuhan pokok · 100-120 HST"],
+["Cabai Merah","assets/cabai.webp","Harga tinggi, fluktuatif · 75-90 HST"],
+["Bawang Merah","assets/bawang-merah.webp","Kebutuhan pokok · 55-70 HST"],
+["Jagung","assets/jagung.webp","Pakan & pangan · 90-110 HST"],
+["Kopi Robusta","assets/kopi.webp","Tren ekspor · petik merah"],
+["Kakao","assets/kakao.webp","Tren ekspor & hilirisasi · fermentasi"]];
+document.getElementById('komoditi').innerHTML=KOMODITI.map(k=>
+`<article class="card"><img loading="lazy" src="${k[1]}" alt="${k[0]}"><h3>${k[0]}</h3><p>${k[2]}</p></article>`).join('');
+const rp=n=>'Rp'+Number(n).toLocaleString('id-ID');
+const HARGA_CADANGAN=[["Cabai Merah",89700],["Beras Medium",16250],["Bawang Merah",41200],["Gabah Kering Panen (GKP)",6500]]
+ .map(x=>({komoditi:x[0],harga:x[1],satuan:'kg',sumber:'Acuan PIHPS (cadangan, GAS belum terhubung)'}));
+function tampilHarga(data){
+  // ambil baris terakhir per komoditi
+  const map={}; data.forEach(d=>map[d.komoditi]=d);
+  document.getElementById('harga').innerHTML=Object.values(map).map(d=>
+  `<article class="card"><h3>${d.komoditi}</h3><div class="harga">${rp(d.harga)}/${d.satuan||'kg'}</div>
+   <p class="kecil">${d.sumber||''} ${d.lokasi?'· '+d.lokasi:''}</p></article>`).join('');
+}
+async function muatHarga(){
+  try{ const d=await AgriAPI.apiGet('harga'); tampilHarga(d);
+    document.getElementById('sumberHarga').textContent='Data live dari Google Spreadsheet via GAS.';
+  }catch(e){ tampilHarga(HARGA_CADANGAN);
+    document.getElementById('sumberHarga').textContent='GAS belum terhubung ('+e.message+'), menampilkan harga acuan cadangan.'; }
+}
+async function kirimHarga(){
+  const s=document.getElementById('status'); s.textContent='Menyimpan...';
+  try{ await AgriAPI.apiPost('update_harga',{komoditi:fKomoditi.value,harga:+fHarga.value,lokasi:fLokasi.value,sumber:'Harga lokal'});
+    s.textContent='Tersimpan di Spreadsheet.'; muatHarga();
+  }catch(e){ s.textContent='Gagal: '+e.message; }
+}
+async function kirimLahan(){
+  const s=document.getElementById('statusLahan'); s.textContent='Menyimpan...';
+  try{ await AgriAPI.apiPost('tambah_lahan',{komoditi:lKomoditi.value,tanggal_tanam:lTanggal.value,luas_ha:+lLuas.value});
+    s.textContent='Lahan tersimpan di Spreadsheet.';
+  }catch(e){ s.textContent='Gagal: '+e.message; }
+}
+async function cuaca(lat,lon,nama){
+  document.getElementById('lokasi').textContent=nama;
+  const u=`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}`+
+   `&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m`+
+   `&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=7`;
+  try{ const j=await (await fetch(u)).json(), c=j.current;
+    const saran=(j.daily.precipitation_probability_max[0]>=60)
+      ?'Peluang hujan tinggi: tunda pemupukan dan penyemprotan.'
+      :'Peluang hujan rendah: aman untuk pemupukan, cek kebutuhan pengairan.';
+    document.getElementById('cuaca').innerHTML=
+     `<b style="font-size:34px">${Math.round(c.temperature_2m)}°C</b> · Kelembapan ${c.relative_humidity_2m}% · Angin ${c.wind_speed_10m} km/jam
+      <p>${saran}</p><p class="kecil">Sumber: Open-Meteo · ${nama}</p>
+      <p>${j.daily.time.map((t,i)=>`${new Date(t).toLocaleDateString('id-ID',{weekday:'short'})} ${Math.round(j.daily.temperature_2m_min[i])}-${Math.round(j.daily.temperature_2m_max[i])}°C hujan ${j.daily.precipitation_probability_max[i]}%`).join(' · ')}</p>`;
+  }catch(e){ document.getElementById('cuaca').textContent='Cuaca gagal dimuat: '+e.message; }
+}
+const def=window.AGRIGROW_CONFIG.LOKASI_DEFAULT;
+if(navigator.geolocation){
+  navigator.geolocation.getCurrentPosition(async p=>{
+    const {latitude:lat,longitude:lon}=p.coords; let nama=`${lat.toFixed(3)}, ${lon.toFixed(3)}`;
+    try{ const g=await (await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lon}&localityLanguage=id`)).json();
+      nama=[g.locality,g.city,g.principalSubdivision].filter(Boolean).join(', ')||nama; }catch(e){}
+    cuaca(lat,lon,nama);
+  },()=>cuaca(def.lat,def.lon,def.nama+' (lokasi tidak diizinkan)'),{timeout:8000});
+}else cuaca(def.lat,def.lon,def.nama);
+muatHarga();
+</script></body></html>
