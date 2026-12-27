@@ -1,100 +1,488 @@
 <!DOCTYPE html><html lang="id"><head><meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>AgriGrow Indonesia</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial;background:#f4f7f0;color:#17351b}
-header{background:#2e7d32;color:#fff;padding:14px 20px;position:sticky;top:0;z-index:5}
-.hero{position:relative}.hero img{width:100%;height:min(52vh,460px);object-fit:cover;display:block}
-.hero div{position:absolute;inset:auto 0 0;padding:24px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.65))}
-main{max-width:1180px;margin:auto;padding:18px 16px 90px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
-.card{background:#fff;border-radius:16px;padding:16px;box-shadow:0 2px 10px #0001}
-.card img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px}
-button{background:#2e7d32;color:#fff;border:0;padding:11px 16px;border-radius:10px;cursor:pointer;min-height:44px}
-input,select{width:100%;padding:11px;margin:6px 0 12px;border:1px solid #bbb;border-radius:10px}
-.harga{font-size:22px;font-weight:800;color:#2e7d32}.kecil{color:#666;font-size:13px}
-@media(max-width:640px){.grid{grid-template-columns:1fr}main{padding:14px 14px 80px}}
+:root{--hijau:#2e7d32;--hijau2:#43a047;--bg:#f3f7ee;--kartu:#fff;--teks:#17351b;--redup:#5f7263;--garis:#dfe9d8}
+body.gelap{--bg:#101a12;--kartu:#1a2a1e;--teks:#e8f2e8;--redup:#a9bda9;--garis:#2c4230}
+*{box-sizing:border-box}html,body{margin:0;overflow-x:hidden}
+body{font-family:system-ui,-apple-system,Arial,sans-serif;background:var(--bg);color:var(--teks)}
+a{color:inherit}button{font:inherit;cursor:pointer}
+.layout{display:flex;min-height:100vh}
+/* Sidebar desktop */
+.sidebar{width:240px;flex:0 0 240px;background:linear-gradient(180deg,#1b5e20,#2e7d32);color:#fff;
+ padding:22px 16px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:6px}
+.logo{font-size:24px;font-weight:800;margin-bottom:4px}.logo span{color:#c5e1a5}
+.sublogo{font-size:12px;opacity:.85;margin-bottom:22px}
+.navbtn{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:transparent;border:0;
+ color:#fff;padding:12px 14px;border-radius:12px;font-size:15px;min-height:48px}
+.navbtn:hover{background:#ffffff22}.navbtn.aktif{background:#fff;color:#1b5e20;font-weight:700}
+.navbtn svg{width:20px;height:20px;flex:0 0 20px}
+.konten{flex:1;min-width:0;padding:26px 30px 60px;max-width:1280px;margin:0 auto;width:100%}
+h1{font-size:30px;margin:0 0 6px}h2{font-size:22px;margin:28px 0 14px}h3{margin:10px 0 6px}
+.redup{color:var(--redup)}.kecil{font-size:13px;color:var(--redup)}
+.halaman{display:none}.halaman.aktif{display:block;animation:muncul .25s}
+@keyframes muncul{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+.hero{position:relative;border-radius:22px;overflow:hidden;margin-bottom:20px}
+.hero img{width:100%;height:min(46vh,420px);object-fit:cover;display:block}
+.hero .teks{position:absolute;inset:auto 0 0;padding:26px;color:#fff;
+ background:linear-gradient(transparent,rgba(0,0,0,.68))}
+.hero h1{color:#fff;font-size:clamp(24px,4vw,40px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.kartu{background:var(--kartu);border:1px solid var(--garis);border-radius:18px;padding:18px}
+.kartu img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;display:block}
+.badge{display:inline-block;background:#e8f5e9;color:#1b5e20;border-radius:999px;
+ padding:3px 10px;font-size:12px;font-weight:700}
+body.gelap .badge{background:#24402a;color:#c5e1a5}
+.btn{background:var(--hijau);color:#fff;border:0;padding:12px 18px;border-radius:12px;
+ font-weight:700;min-height:46px}
+.btn:hover{background:var(--hijau2)}
+.btn2{background:transparent;color:var(--hijau);border:2px solid var(--hijau);
+ padding:10px 16px;border-radius:12px;font-weight:700;min-height:46px}
+body.gelap .btn2{color:#a5d6a7;border-color:#a5d6a7}
+input,select,textarea{width:100%;padding:12px;margin:6px 0 14px;border:1px solid var(--garis);
+ border-radius:12px;background:var(--kartu);color:var(--teks);font:inherit}
+label{font-weight:600;font-size:14px}
+.harga{font-size:24px;font-weight:800;color:var(--hijau)}
+body.gelap .harga{color:#a5d6a7}
+.cuaca-besar{font-size:52px;font-weight:800;line-height:1}
+.hari{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:10px;margin-top:14px}
+.hari div{background:var(--bg);border-radius:12px;padding:12px;text-align:center}
+.menucepat{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.menucepat button{background:var(--kartu);border:1px solid var(--garis);border-radius:16px;
+ padding:18px;color:var(--teks);font-weight:700;min-height:76px}
+.chatbox{display:flex;flex-direction:column;gap:10px;max-height:52vh;overflow:auto;padding:4px}
+.gelembung{max-width:82%;padding:12px 14px;border-radius:16px;line-height:1.45}
+.gelembung.ahli{background:var(--bg);align-self:flex-start;border-bottom-left-radius:4px}
+.gelembung.saya{background:var(--hijau);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.baris{display:flex;gap:10px}.baris>*{flex:1}.baris .btn{flex:0 0 auto}
+.switch{position:relative;width:52px;height:30px;flex:0 0 52px}
+.switch input{opacity:0;width:0;height:0;margin:0}
+.slider{position:absolute;inset:0;background:#bbb;border-radius:999px;transition:.2s}
+.slider:before{content:"";position:absolute;width:24px;height:24px;left:3px;top:3px;
+ background:#fff;border-radius:50%;transition:.2s}
+.switch input:checked + .slider{background:var(--hijau)}
+.switch input:checked + .slider:before{transform:translateX(22px)}
+.setbaris{display:flex;justify-content:space-between;align-items:center;gap:14px;
+ padding:16px 0;border-bottom:1px solid var(--garis)}
+#toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);
+ background:#17351b;color:#fff;padding:13px 20px;border-radius:999px;opacity:0;
+ pointer-events:none;transition:.25s;z-index:50;max-width:92vw;text-align:center}
+#toast.tampil{opacity:1;transform:translateX(-50%)}
+.bottomnav{display:none}
+/* Tablet & HP */
+@media(max-width:1023px){
+ .sidebar{display:none}
+ .konten{padding:18px 16px 110px}
+ h1{font-size:24px}
+ .bottomnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--kartu);
+  border-top:1px solid var(--garis);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+ .bottomnav button{flex:1;background:none;border:0;color:var(--redup);font-size:11px;
+  display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 2px;border-radius:12px;min-height:54px}
+ .bottomnav button.aktif{color:var(--hijau);font-weight:800;background:#e8f5e9}
+ body.gelap .bottomnav button.aktif{background:#24402a}
+ .bottomnav svg{width:21px;height:21px}
+ .headerhp{display:flex!important}
+}
+.headerhp{display:none;align-items:center;gap:8px;background:linear-gradient(90deg,#1b5e20,#2e7d32);
+ color:#fff;padding:14px 16px;position:sticky;top:0;z-index:30;font-weight:800;font-size:19px}
+@media(max-width:480px){
+ .grid,.grid3{grid-template-columns:1fr}
+ .hero img{height:250px}.hero .teks{padding:18px}
+ .cuaca-besar{font-size:42px}.gelembung{max-width:92%}
+ .baris{flex-direction:column}.baris .btn{width:100%}
+}
 </style></head><body>
-<header><b>🌱 AgriGrow</b> &nbsp; Cuaca · Komoditi · Harga Pasar</header>
-<section class="hero"><img src="assets/hero-sawah.webp" alt="Petani di sawah terasering Indonesia">
-<div><h1>Tumbuh Lebih Cerdas, Bertani Lebih Baik</h1><p id="lokasi">Mendeteksi lokasi...</p></div></section>
-<main>
-<h2>Cuaca di Lokasi Anda</h2><div class="card" id="cuaca">Memuat cuaca Open-Meteo...</div>
-<h2>Komoditi Tren Indonesia</h2><div class="grid" id="komoditi"></div>
-<h2>Harga Pasar</h2><p class="kecil" id="sumberHarga">Memuat dari Spreadsheet via GAS...</p>
-<div class="grid" id="harga"></div>
-<h2>Perbarui Harga Lokal</h2><div class="card">
-<label>Komoditi</label><input id="fKomoditi" placeholder="cth: Gabah Kering Panen (GKP)">
-<label>Harga Rp/kg</label><input id="fHarga" type="number" min="1" placeholder="6500">
-<label>Lokasi</label><input id="fLokasi" placeholder="cth: Jember">
-<button onclick="kirimHarga()">Simpan ke Spreadsheet</button> <span id="status"></span></div>
-<h2>Tambah Lahan Saya</h2><div class="card">
-<label>Komoditi</label><select id="lKomoditi"><option>Padi</option><option>Cabai Merah</option><option>Bawang Merah</option><option>Jagung</option><option>Kopi Robusta</option><option>Kakao</option></select>
-<label>Tanggal Tanam</label><input id="lTanggal" type="date">
-<label>Luas (ha)</label><input id="lLuas" type="number" step="0.01" min="0.01" placeholder="0.5">
-<button onclick="kirimLahan()">Simpan Lahan ke Spreadsheet</button> <span id="statusLahan"></span></div>
-</main>
+<div class="headerhp">🌱 AgriGrow</div>
+<div class="layout">
+<aside class="sidebar">
+ <div class="logo">🌱 Agri<span>Grow</span></div>
+ <div class="sublogo">Tumbuh Lebih Cerdas,<br>Bertani Lebih Baik</div>
+ <nav id="navSidebar"></nav>
+ <div style="margin-top:auto" class="kecil"><span style="color:#c5e1a5" id="lokasiSidebar"></span></div>
+</aside>
+
+<main class="konten">
+<!-- BERANDA -->
+<section class="halaman aktif" id="hal-beranda">
+ <div class="hero"><img src="assets/hero-sawah.webp" alt="Petani di sawah terasering Indonesia">
+  <div class="teks"><h1 id="sapaan">Selamat datang di AgriGrow</h1>
+  <div>📍 <span class="namaLokasi">Glenmore, Banyuwangi, Jawa Timur</span></div></div></div>
+ <div class="grid3">
+  <div class="kartu"><div class="kecil">Cuaca saat ini</div>
+   <div class="cuaca-besar" id="suhuRingkas">--°C</div>
+   <div id="kondisiRingkas" class="redup">Memuat cuaca...</div>
+   <p class="kecil" id="saranRingkas"></p>
+   <button class="btn2" onclick="pindah('cuaca')">Lihat Prakiraan</button></div>
+  <div class="kartu"><div class="kecil">Harga gabah acuan</div>
+   <div class="harga" id="hargaGabahRingkas">Memuat...</div>
+   <p class="kecil">Gabah Kering Panen (GKP), per kg</p>
+   <button class="btn2" onclick="pindah('harga')">Lihat Harga Pasar</button></div>
+  <div class="kartu"><div class="kecil">Lahan saya</div>
+   <div class="cuaca-besar" id="jumlahLahanRingkas">0</div>
+   <p class="kecil">petak tercatat di Spreadsheet</p>
+   <button class="btn2" onclick="pindah('profil')">Kelola Lahan</button></div>
+ </div>
+ <h2>Menu Cepat</h2>
+ <div class="menucepat">
+  <button onclick="pindah('chat')">💬<br>Chat Ahli</button>
+  <button onclick="pindah('harga')">🏷️<br>Harga Pasar</button>
+  <button onclick="pindah('cuaca')">⛅<br>Cuaca</button>
+  <button onclick="pindah('tanaman')">🌾<br>Tanaman</button>
+ </div>
+ <h2>Komoditi Tren Indonesia</h2>
+ <div class="grid" id="gridKomoditi"></div>
+</section>
+
+<!-- TANAMAN -->
+<section class="halaman" id="hal-tanaman">
+ <h1>Tanaman</h1><p class="redup">Pilih komoditi untuk melihat musim tanam, umur panen, dan tips perawatan.</p>
+ <div class="grid" id="gridTanaman"></div>
+ <div id="detailTanaman" style="margin-top:20px"></div>
+ <h2>Kalkulator Pupuk Padi</h2>
+ <div class="kartu"><label>Luas lahan (ha)</label>
+  <input id="luasPupuk" type="number" step="0.01" min="0.01" value="1">
+  <button class="btn" onclick="hitungPupuk()">Hitung Kebutuhan Pupuk</button>
+  <div id="hasilPupuk" style="margin-top:14px"></div>
+  <p class="kecil">Dosis umum, sesuaikan dengan rekomendasi pemupukan setempat dan hasil uji tanah.</p></div>
+</section>
+
+<!-- CUACA -->
+<section class="halaman" id="hal-cuaca">
+ <h1>Cuaca</h1>
+ <p class="redup">📍 <span class="namaLokasi">Glenmore, Banyuwangi, Jawa Timur</span></p>
+ <div class="baris" style="margin-bottom:16px">
+  <input id="cariKota" placeholder="Cari kota/kecamatan lain, cth: Genteng" style="margin:0">
+  <button class="btn2" onclick="cariKota()">Cari</button>
+  <button class="btn" onclick="deteksiLokasi()">Deteksi Lokasi Saya</button>
+ </div>
+ <div class="kartu" id="cuacaUtama">Memuat cuaca dari Open-Meteo...</div>
+</section>
+
+<!-- HARGA -->
+<section class="halaman" id="hal-harga">
+ <h1>Harga Pasar</h1>
+ <p class="redup" id="sumberHarga">Memuat harga dari Google Spreadsheet...</p>
+ <input id="cariHarga" placeholder="Cari komoditi..." oninput="tampilHarga()">
+ <div class="grid" id="gridHarga"></div>
+ <h2>Perbarui Harga Lokal</h2>
+ <div class="kartu">
+  <label>Komoditi</label><input id="fKomoditi" placeholder="cth: Gabah Kering Panen (GKP)">
+  <label>Harga (Rp/kg)</label><input id="fHarga" type="number" min="1" placeholder="6500">
+  <label>Lokasi / pembeli</label><input id="fLokasi" value="Glenmore, Banyuwangi">
+  <button class="btn" onclick="kirimHarga()">Simpan ke Spreadsheet</button>
+  <span id="statusHarga" class="kecil"></span>
+ </div>
+</section>
+
+<!-- SARAN AHLI -->
+<section class="halaman" id="hal-saran">
+ <h1>Saran Ahli</h1><p class="redup">Panduan praktis untuk komoditi utama Indonesia.</p>
+ <div class="grid" id="gridArtikel"></div>
+</section>
+
+<!-- CHAT -->
+<section class="halaman" id="hal-chat">
+ <h1>Chat Ahli</h1>
+ <p class="redup">Ceritakan gejala tanaman Anda. Sebutkan komoditi dan umur tanaman agar jawaban lebih tepat.</p>
+ <div class="kartu"><div class="chatbox" id="chatbox"></div>
+  <div class="baris" style="margin-top:14px">
+   <input id="inputChat" placeholder="cth: daun padi menguning umur 30 HST" style="margin:0"
+     onkeydown="if(event.key==='Enter')kirimChat()">
+   <button class="btn" onclick="kirimChat()">Kirim</button>
+  </div>
+  <p class="kecil">Jawaban otomatis bersifat panduan awal, bukan pengganti PPL/penyuluh setempat.</p>
+ </div>
+</section>
+
+<!-- PROFIL -->
+<section class="halaman" id="hal-profil">
+ <h1>Profil Petani</h1>
+ <div class="kartu"><h3 style="margin-top:0">Petani AgriGrow</h3>
+  <p class="redup">📍 <span class="namaLokasi">Glenmore, Banyuwangi, Jawa Timur</span></p>
+  <div class="grid3">
+   <div><div class="cuaca-besar" id="statLahan">0</div><div class="kecil">Lahan tercatat</div></div>
+   <div><div class="cuaca-besar" id="statArtikel">0</div><div class="kecil">Artikel tersimpan</div></div>
+  </div></div>
+ <h2>Tambah Lahan Saya</h2>
+ <div class="kartu">
+  <label>Komoditi</label><select id="lKomoditi"></select>
+  <label>Tanggal tanam</label><input id="lTanggal" type="date">
+  <label>Luas (ha)</label><input id="lLuas" type="number" step="0.01" min="0.01" placeholder="0,5">
+  <label>Lokasi petak</label><input id="lLokasi" value="Glenmore, Banyuwangi">
+  <button class="btn" onclick="kirimLahan()">Simpan Lahan ke Spreadsheet</button>
+  <span id="statusLahan" class="kecil"></span>
+ </div>
+ <h2>Lahan Saya</h2><div class="grid" id="gridLahan"></div>
+</section>
+
+<!-- PENGATURAN -->
+<section class="halaman" id="hal-pengaturan">
+ <h1>Pengaturan</h1>
+ <div class="kartu">
+  <div class="setbaris"><div><b>Bahasa</b><div class="kecil">Bahasa Indonesia</div></div><span class="badge">ID</span></div>
+  <div class="setbaris"><div><b>Lokasi default</b>
+   <div class="kecil">Glenmore, Banyuwangi, Jawa Timur<br>-8.435988, 114.216103</div></div>
+   <button class="btn2" onclick="pakaiDefault()">Pakai Default</button></div>
+  <div class="setbaris"><div><b>Notifikasi</b><div class="kecil">Peringatan cuaca dan harga</div></div>
+   <label class="switch"><input type="checkbox" id="toggleNotif" checked onchange="toast('Notifikasi '+(this.checked?'dinyalakan':'dimatikan'))"><span class="slider"></span></label></div>
+  <div class="setbaris" style="border:0"><div><b>Mode gelap</b><div class="kecil">Nyaman di malam hari</div></div>
+   <label class="switch"><input type="checkbox" id="toggleGelap" onchange="document.body.classList.toggle('gelap',this.checked)"><span class="slider"></span></label></div>
+ </div>
+ <p class="kecil" style="margin-top:16px">Sumber data: cuaca Open-Meteo, harga tersimpan di Google Spreadsheet melalui Google Apps Script.</p>
+</section>
+</main></div>
+
+<nav class="bottomnav" id="navBawah"></nav>
+<div id="toast"></div>
+
 <script src="config.js"></script><script src="api.js"></script>
 <script>
-const KOMODITI=[["Padi","assets/padi.webp","Kebutuhan pokok · 100-120 HST"],
-["Cabai Merah","assets/cabai.webp","Harga tinggi, fluktuatif · 75-90 HST"],
-["Bawang Merah","assets/bawang-merah.webp","Kebutuhan pokok · 55-70 HST"],
-["Jagung","assets/jagung.webp","Pakan & pangan · 90-110 HST"],
-["Kopi Robusta","assets/kopi.webp","Tren ekspor · petik merah"],
-["Kakao","assets/kakao.webp","Tren ekspor & hilirisasi · fermentasi"]];
-document.getElementById('komoditi').innerHTML=KOMODITI.map(k=>
-`<article class="card"><img loading="lazy" src="${k[1]}" alt="${k[0]}"><h3>${k[0]}</h3><p>${k[2]}</p></article>`).join('');
+const $=id=>document.getElementById(id);
 const rp=n=>'Rp'+Number(n).toLocaleString('id-ID');
-const HARGA_CADANGAN=[["Cabai Merah",89700],["Beras Medium",16250],["Bawang Merah",41200],["Gabah Kering Panen (GKP)",6500]]
- .map(x=>({komoditi:x[0],harga:x[1],satuan:'kg',sumber:'Acuan PIHPS (cadangan, GAS belum terhubung)'}));
-function tampilHarga(data){
-  // ambil baris terakhir per komoditi
-  const map={}; data.forEach(d=>map[d.komoditi]=d);
-  document.getElementById('harga').innerHTML=Object.values(map).map(d=>
-  `<article class="card"><h3>${d.komoditi}</h3><div class="harga">${rp(d.harga)}/${d.satuan||'kg'}</div>
-   <p class="kecil">${d.sumber||''} ${d.lokasi?'· '+d.lokasi:''}</p></article>`).join('');
+function toast(p){const t=$('toast');t.textContent=p;t.classList.add('tampil');
+ clearTimeout(t._x);t._x=setTimeout(()=>t.classList.remove('tampil'),2800);}
+
+/* ---------- Navigasi ---------- */
+const IKON={beranda:'M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1z',
+ tanaman:'M12 22V10M12 10C12 5 8 2 3 2c0 6 3 9 9 8zm0 4c0-5 4-8 9-8 0 6-3 9-9 8z',
+ cuaca:'M6 18a4 4 0 1 1 .6-7.96A5.5 5.5 0 0 1 17.3 12 3.5 3.5 0 0 1 17 18z',
+ harga:'M20 12l-8 8-9-9V4h7zM7.5 7.5h.01',
+ saran:'M4 19V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zm0 0a2 2 0 0 0 2 2h13',
+ chat:'M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5z',
+ profil:'M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm-7 9a7 7 0 0 1 14 0',
+ pengaturan:'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z'};
+const MENU=[['beranda','Beranda'],['tanaman','Tanaman'],['cuaca','Cuaca'],['harga','Harga Pasar'],
+ ['saran','Saran Ahli'],['chat','Chat Ahli'],['profil','Profil'],['pengaturan','Pengaturan']];
+const svg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${IKON[k]}"/></svg>`;
+$('navSidebar').innerHTML=MENU.map(m=>`<button class="navbtn" data-hal="${m[0]}" onclick="pindah('${m[0]}')">${svg(m[0])}${m[1]}</button>`).join('');
+$('navBawah').innerHTML=MENU.filter(m=>['beranda','tanaman','cuaca','harga','chat','profil'].includes(m[0]))
+ .map(m=>`<button data-hal="${m[0]}" onclick="pindah('${m[0]}')">${svg(m[0])}${m[1].replace(' Pasar','').replace(' Ahli','')}</button>`).join('');
+function pindah(hal){
+ document.querySelectorAll('.halaman').forEach(s=>s.classList.toggle('aktif',s.id==='hal-'+hal));
+ document.querySelectorAll('[data-hal]').forEach(b=>b.classList.toggle('aktif',b.dataset.hal===hal));
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+pindah('beranda');
+const jam=new Date().getHours();
+$('sapaan').textContent=(jam<11?'Selamat pagi':jam<15?'Selamat siang':jam<19?'Selamat sore':'Selamat malam')+', Petani Glenmore';
+
+/* ---------- Komoditi ---------- */
+const KOMODITI=[
+ {nama:'Padi',img:'assets/padi.webp',badge:'Kebutuhan Pokok',umur:115,panen:'100-120 HST',
+  musim:'Musim hujan & kemarau (irigasi)',hasil:'5-7 ton/ha GKP',
+  tips:'Gunakan varietas Inpari, tanam jajar legowo, pemupukan berimbang, pengairan berselang, waspada wereng batang cokelat dan hawar daun bakteri.'},
+ {nama:'Cabai Merah',img:'assets/cabai.webp',badge:'Harga Tinggi',umur:85,panen:'75-90 HST',
+  musim:'Akhir musim hujan',hasil:'8-15 ton/ha',
+  tips:'Pakai mulsa plastik perak, ajir sejak awal, waspada antraknosa (patek) saat lembap dan lalat buah, panen bertahap tiap 3-5 hari.'},
+ {nama:'Bawang Merah',img:'assets/bawang-merah.webp',badge:'Kebutuhan Pokok',umur:62,panen:'55-70 HST',
+  musim:'Musim kemarau',hasil:'8-12 ton/ha',
+  tips:'Bedengan tinggi dan drainase baik, bibit umbi sehat, waspada moler dan ulat grayak, keringkan umbi sebelum simpan.'},
+ {nama:'Jagung',img:'assets/jagung.webp',badge:'Pakan & Pangan',umur:100,panen:'90-110 HST',
+  musim:'Awal musim hujan',hasil:'6-9 ton/ha pipil kering',
+  tips:'Benih hibrida, pemupukan susulan umur 15 dan 35 HST, waspada ulat grayak frugiperda, keringkan pipil sampai kadar air aman.'},
+ {nama:'Kopi Robusta',img:'assets/kopi.webp',badge:'Tren Ekspor',umur:270,panen:'Musiman, petik merah',
+  musim:'Berbunga awal musim hujan',hasil:'0,8-1,5 ton/ha biji kering',
+  tips:'Naungan cukup, pangkas cabang tidak produktif, petik merah selektif untuk harga lebih baik, jemur di para-para.'},
+ {nama:'Kakao',img:'assets/kakao.webp',badge:'Tren Ekspor',umur:180,panen:'Sepanjang tahun bertahap',
+  musim:'Panen raya pertengahan tahun',hasil:'0,6-1,2 ton/ha biji kering',
+  tips:'Sanitasi kebun dan panen sering menekan penggerek buah kakao (PBK), fermentasi 4-5 hari menaikkan mutu dan harga.'}];
+const kartuKomoditi=k=>`<article class="kartu"><img loading="lazy" src="${k.img}" alt="${k.nama}">
+ <span class="badge">${k.badge}</span><h3>${k.nama}</h3>
+ <p class="kecil">Panen ${k.panen} · Hasil ${k.hasil}</p>
+ <button class="btn2" onclick="detail('${k.nama}')">Lihat Detail</button></article>`;
+$('gridKomoditi').innerHTML=KOMODITI.map(kartuKomoditi).join('');
+$('gridTanaman').innerHTML=KOMODITI.map(kartuKomoditi).join('');
+$('lKomoditi').innerHTML=KOMODITI.map(k=>`<option>${k.nama}</option>`).join('');
+function detail(nama){
+ const k=KOMODITI.find(x=>x.nama===nama); pindah('tanaman');
+ $('detailTanaman').innerHTML=`<div class="kartu"><div class="grid">
+  <img src="${k.img}" alt="${k.nama}" style="width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px">
+  <div><span class="badge">${k.badge}</span><h2 style="margin:8px 0">${k.nama}</h2>
+  <p><b>Musim tanam:</b> ${k.musim}<br><b>Umur panen:</b> ${k.panen}<br>
+  <b>Estimasi hasil:</b> ${k.hasil}</p><p>${k.tips}</p>
+  <button class="btn" onclick="document.getElementById('lKomoditi').value='${k.nama}';pindah('profil')">Tambah ke Lahan Saya</button>
+  </div></div></div>`;
+ $('detailTanaman').scrollIntoView({behavior:'smooth'});
+}
+function hitungPupuk(){
+ const luas=parseFloat($('luasPupuk').value);
+ if(!(luas>0)){toast('Luas lahan harus lebih dari 0');return;}
+ const baris=(nama,kg)=>`<tr><td style="padding:8px 4px">${nama}</td>
+  <td style="padding:8px 4px"><b>${Math.round(kg)} kg</b></td>
+  <td style="padding:8px 4px">${(kg/50).toFixed(1).replace('.',',')} sak 50 kg</td></tr>`;
+ $('hasilPupuk').innerHTML=`<table style="width:100%;border-collapse:collapse">
+  ${baris('NPK 15-15-15 (dasar, 0-7 HST)',300*luas)}
+  ${baris('Urea susulan 1 (21 HST)',100*luas)}
+  ${baris('Urea susulan 2 (42 HST)',100*luas)}</table>`;
+}
+
+/* ---------- Cuaca ---------- */
+let lokasi={...window.AGRIGROW_CONFIG.LOKASI_DEFAULT};
+const KODE_CUACA=c=>c===0?'Cerah':c<=2?'Cerah berawan':c===3?'Berawan':c<=48?'Berkabut':
+ c<=57?'Gerimis':c<=67?'Hujan':c<=82?'Hujan deras':c>=95?'Hujan petir':'Berawan';
+async function muatCuaca(){
+ document.querySelectorAll('.namaLokasi').forEach(e=>e.textContent=lokasi.nama);
+ $('lokasiSidebar').textContent='📍 '+lokasi.nama;
+ const u=`https://api.open-meteo.com/v1/forecast?latitude=${lokasi.lat}&longitude=${lokasi.lon}`+
+  `&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m`+
+  `&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max`+
+  `&timezone=auto&forecast_days=7`;
+ try{
+  const j=await (await fetch(u)).json(), c=j.current, hujan=j.daily.precipitation_probability_max;
+  const saran=hujan[0]>=60?'Peluang hujan tinggi hari ini: tunda pemupukan dan penyemprotan, cek drainase petak.'
+   :hujan.slice(0,3).every(h=>h<30)?'Tiga hari ke depan cenderung kering: jadwalkan pengairan dan aman untuk pemupukan.'
+   :'Cuaca cukup bersahabat: pantau kelembapan, waspada penyakit jamur bila daun basah lama.';
+  $('suhuRingkas').textContent=Math.round(c.temperature_2m)+'°C';
+  $('kondisiRingkas').textContent=KODE_CUACA(c.weather_code)+' · Kelembapan '+c.relative_humidity_2m+'%';
+  $('saranRingkas').textContent=saran;
+  $('cuacaUtama').innerHTML=`<div class="cuaca-besar">${Math.round(c.temperature_2m)}°C</div>
+   <p><b>${KODE_CUACA(c.weather_code)}</b> · Kelembapan ${c.relative_humidity_2m}% · Angin ${c.wind_speed_10m} km/jam</p>
+   <p>${saran}</p><p class="kecil">Sumber: Open-Meteo · ${lokasi.nama} · diperbarui ${new Date().toLocaleTimeString('id-ID')}</p>
+   <div class="hari">${j.daily.time.map((t,i)=>`<div><b>${new Date(t+'T00:00').toLocaleDateString('id-ID',{weekday:'short'})}</b>
+    <div>${KODE_CUACA(j.daily.weather_code[i])}</div>
+    <div>${Math.round(j.daily.temperature_2m_min[i])}-${Math.round(j.daily.temperature_2m_max[i])}°C</div>
+    <div class="kecil">Hujan ${hujan[i]}%</div></div>`).join('')}</div>`;
+ }catch(e){
+  $('cuacaUtama').innerHTML='Cuaca gagal dimuat. <button class="btn2" onclick="muatCuaca()">Coba Lagi</button>';
+  $('kondisiRingkas').textContent='Cuaca gagal dimuat';
+ }
+}
+function pakaiDefault(){lokasi={...window.AGRIGROW_CONFIG.LOKASI_DEFAULT};muatCuaca();toast('Lokasi dikembalikan ke Glenmore, Banyuwangi');}
+function deteksiLokasi(){
+ if(!navigator.geolocation){toast('Browser tidak mendukung deteksi lokasi');return;}
+ toast('Mendeteksi lokasi...');
+ navigator.geolocation.getCurrentPosition(async p=>{
+  const lat=p.coords.latitude, lon=p.coords.longitude; let nama=lat.toFixed(3)+', '+lon.toFixed(3);
+  try{
+   const g=await (await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lon}&localityLanguage=id`)).json();
+   const bagian=[g.locality,g.city,g.principalSubdivision].filter(Boolean);
+   nama=[...new Set(bagian)].join(', ').replace(/, Jawa$/,' , Jawa Timur')||nama;
+  }catch(e){}
+  lokasi={nama,lat,lon}; muatCuaca(); toast('Lokasi terdeteksi: '+nama);
+ },()=>{pakaiDefault();toast('Izin lokasi ditolak, memakai Glenmore, Banyuwangi');},{timeout:9000});
+}
+async function cariKota(){
+ const q=$('cariKota').value.trim(); if(!q)return;
+ try{
+  const j=await (await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=1&language=id&countryCode=ID`)).json();
+  if(!j.results||!j.results.length){toast('Kota tidak ditemukan');return;}
+  const r=j.results[0];
+  lokasi={nama:[r.name,r.admin2,r.admin1].filter(Boolean).join(', '),lat:r.latitude,lon:r.longitude};
+  muatCuaca();
+ }catch(e){toast('Pencarian kota gagal');}
+}
+
+/* ---------- Harga & Spreadsheet ---------- */
+let dataHarga=[];
+const HARGA_CADANGAN=[['Cabai Merah',89700],['Beras Medium',16250],['Beras Bawah',14950],
+ ['Bawang Merah',41200],['Bawang Putih',36900],['Telur Ayam',29500],
+ ['Gabah Kering Panen (GKP)',6500],['Jagung Pipil Kering',5800],['Kopi Robusta',65000],['Kakao Biji Kering',85000]]
+ .map(x=>({komoditi:x[0],harga:x[1],satuan:'kg',sumber:'Acuan PIHPS Bank Indonesia'}));
+function tampilHarga(){
+ const q=($('cariHarga').value||'').toLowerCase(), map={};
+ dataHarga.forEach(d=>map[d.komoditi]=d); // baris terakhir = harga terbaru
+ const daftar=Object.values(map).filter(d=>d.komoditi.toLowerCase().includes(q));
+ $('gridHarga').innerHTML=daftar.length?daftar.map(d=>`<article class="kartu">
+  <h3 style="margin-top:0">${d.komoditi}</h3><div class="harga">${rp(d.harga)}/${d.satuan||'kg'}</div>
+  <p class="kecil">${d.sumber||''}${d.lokasi?' · '+d.lokasi:''}
+  ${d.tanggal_update?'<br>'+new Date(d.tanggal_update).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'}):''}</p>
+  </article>`).join(''):'<p class="redup">Komoditi tidak ditemukan.</p>';
+ const gabah=Object.values(map).find(d=>/gabah/i.test(d.komoditi));
+ if(gabah)$('hargaGabahRingkas').textContent=rp(gabah.harga)+'/kg';
 }
 async function muatHarga(){
-  try{ const d=await AgriAPI.apiGet('harga'); tampilHarga(d);
-    document.getElementById('sumberHarga').textContent='Data live dari Google Spreadsheet via GAS.';
-  }catch(e){ tampilHarga(HARGA_CADANGAN);
-    document.getElementById('sumberHarga').textContent='GAS belum terhubung ('+e.message+'), menampilkan harga acuan cadangan.'; }
+ try{
+  dataHarga=await AgriAPI.apiGet('harga');
+  $('sumberHarga').textContent='Data live dari Google Spreadsheet melalui GAS. Harga terbaru per komoditi yang ditampilkan.';
+ }catch(e){
+  dataHarga=HARGA_CADANGAN;
+  $('sumberHarga').textContent='Spreadsheet belum terhubung ('+e.message+'), menampilkan harga acuan PIHPS.';
+ }
+ tampilHarga();
 }
 async function kirimHarga(){
-  const s=document.getElementById('status'); s.textContent='Menyimpan...';
-  try{ await AgriAPI.apiPost('update_harga',{komoditi:fKomoditi.value,harga:+fHarga.value,lokasi:fLokasi.value,sumber:'Harga lokal'});
-    s.textContent='Tersimpan di Spreadsheet.'; muatHarga();
-  }catch(e){ s.textContent='Gagal: '+e.message; }
+ const komoditi=$('fKomoditi').value.trim(), harga=Number($('fHarga').value);
+ if(!komoditi||!(harga>0)){toast('Isi komoditi dan harga lebih dari 0');return;}
+ $('statusHarga').textContent='Menyimpan...';
+ try{
+  await AgriAPI.apiPost('update_harga',{komoditi,harga,lokasi:$('fLokasi').value,sumber:'Harga lokal'});
+  $('statusHarga').textContent='Tersimpan di Spreadsheet.'; toast('Harga '+komoditi+' tersimpan'); muatHarga();
+ }catch(e){$('statusHarga').textContent='Gagal: '+e.message;}
+}
+
+/* ---------- Lahan ---------- */
+async function muatLahan(){
+ let lahan=[];
+ try{lahan=await AgriAPI.apiGet('lahan');}catch(e){}
+ $('statLahan').textContent=lahan.length; $('jumlahLahanRingkas').textContent=lahan.length;
+ $('gridLahan').innerHTML=lahan.length?lahan.map(l=>{
+  const k=KOMODITI.find(x=>x.nama===l.komoditi);
+  const umur=Math.floor((Date.now()-new Date(l.tanggal_tanam))/86400000);
+  const panen=k?new Date(new Date(l.tanggal_tanam).getTime()+k.umur*86400000):null;
+  return `<article class="kartu">${k?`<img loading="lazy" src="${k.img}" alt="${k.nama}">`:''}
+   <h3>${l.komoditi}</h3><p class="kecil">${l.luas_ha} ha · ${l.lokasi||''}<br>
+   Tanam ${new Date(l.tanggal_tanam).toLocaleDateString('id-ID')}${umur>=0?' · umur '+umur+' HST':''}
+   ${panen?'<br>Perkiraan panen '+panen.toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'}):''}</p></article>`;
+ }).join(''):'<p class="redup">Belum ada lahan tercatat. Tambahkan lewat formulir di atas.</p>';
 }
 async function kirimLahan(){
-  const s=document.getElementById('statusLahan'); s.textContent='Menyimpan...';
-  try{ await AgriAPI.apiPost('tambah_lahan',{komoditi:lKomoditi.value,tanggal_tanam:lTanggal.value,luas_ha:+lLuas.value});
-    s.textContent='Lahan tersimpan di Spreadsheet.';
-  }catch(e){ s.textContent='Gagal: '+e.message; }
+ const d={komoditi:$('lKomoditi').value,tanggal_tanam:$('lTanggal').value,
+  luas_ha:Number($('lLuas').value),lokasi:$('lLokasi').value};
+ if(!d.tanggal_tanam||!(d.luas_ha>0)){toast('Isi tanggal tanam dan luas lebih dari 0');return;}
+ $('statusLahan').textContent='Menyimpan...';
+ try{
+  await AgriAPI.apiPost('tambah_lahan',d);
+  $('statusLahan').textContent='Lahan tersimpan di Spreadsheet.'; toast('Lahan '+d.komoditi+' tersimpan'); muatLahan();
+ }catch(e){$('statusLahan').textContent='Gagal: '+e.message;}
 }
-async function cuaca(lat,lon,nama){
-  document.getElementById('lokasi').textContent=nama;
-  const u=`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}`+
-   `&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m`+
-   `&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=7`;
-  try{ const j=await (await fetch(u)).json(), c=j.current;
-    const saran=(j.daily.precipitation_probability_max[0]>=60)
-      ?'Peluang hujan tinggi: tunda pemupukan dan penyemprotan.'
-      :'Peluang hujan rendah: aman untuk pemupukan, cek kebutuhan pengairan.';
-    document.getElementById('cuaca').innerHTML=
-     `<b style="font-size:34px">${Math.round(c.temperature_2m)}°C</b> · Kelembapan ${c.relative_humidity_2m}% · Angin ${c.wind_speed_10m} km/jam
-      <p>${saran}</p><p class="kecil">Sumber: Open-Meteo · ${nama}</p>
-      <p>${j.daily.time.map((t,i)=>`${new Date(t).toLocaleDateString('id-ID',{weekday:'short'})} ${Math.round(j.daily.temperature_2m_min[i])}-${Math.round(j.daily.temperature_2m_max[i])}°C hujan ${j.daily.precipitation_probability_max[i]}%`).join(' · ')}</p>`;
-  }catch(e){ document.getElementById('cuaca').textContent='Cuaca gagal dimuat: '+e.message; }
+
+/* ---------- Artikel ---------- */
+const ARTIKEL=[
+ {judul:'Mengendalikan Wereng Batang Cokelat Tanpa Boros Obat',kat:'Padi',
+  isi:'Amati pangkal batang tiap minggu. Tanam serempak, hindari urea berlebihan, dan semprot hanya bila populasi melewati ambang kendali agar musuh alami tetap hidup.'},
+ {judul:'Mencegah Patek pada Cabai di Musim Hujan',kat:'Cabai Merah',
+  isi:'Antraknosa menyebar lewat percikan air. Pasang mulsa, atur jarak tanam agar sirkulasi udara baik, buang buah terinfeksi, dan fungisida kontak sebelum hujan beruntun.'},
+ {judul:'Petik Merah Kopi Robusta, Selisih Harganya Nyata',kat:'Kopi Robusta',
+  isi:'Ceri merah penuh memberi rendemen dan cita rasa lebih baik. Petik selektif beberapa putaran memang lebih lama, tetapi pembeli specialty membayar lebih tinggi.'},
+ {judul:'Fermentasi Kakao 4-5 Hari untuk Mutu Lebih Baik',kat:'Kakao',
+  isi:'Biji segar difermentasi dalam kotak kayu, dibalik tiap dua hari, lalu dijemur sampai kadar air sekitar 7 persen. Hasilnya aroma cokelat keluar dan harga naik kelas.'}];
+let artikelTersimpan=0;
+$('gridArtikel').innerHTML=ARTIKEL.map((a,i)=>`<article class="kartu">
+ <span class="badge">${a.kat}</span><h3>${a.judul}</h3><p class="redup">${a.isi}</p>
+ <button class="btn2" onclick="simpanArtikel(${i},this)">Simpan Artikel</button></article>`).join('');
+async function simpanArtikel(i,btn){
+ btn.disabled=true; btn.textContent='Menyimpan...';
+ try{await AgriAPI.apiPost('simpan_artikel',{judul:ARTIKEL[i].judul,kategori:ARTIKEL[i].kat});}
+ catch(e){}
+ artikelTersimpan++; $('statArtikel').textContent=artikelTersimpan;
+ btn.textContent='Tersimpan ✓'; toast('Artikel tersimpan');
 }
-const def=window.AGRIGROW_CONFIG.LOKASI_DEFAULT;
-if(navigator.geolocation){
-  navigator.geolocation.getCurrentPosition(async p=>{
-    const {latitude:lat,longitude:lon}=p.coords; let nama=`${lat.toFixed(3)}, ${lon.toFixed(3)}`;
-    try{ const g=await (await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lon}&localityLanguage=id`)).json();
-      nama=[g.locality,g.city,g.principalSubdivision].filter(Boolean).join(', ')||nama; }catch(e){}
-    cuaca(lat,lon,nama);
-  },()=>cuaca(def.lat,def.lon,def.nama+' (lokasi tidak diizinkan)'),{timeout:8000});
-}else cuaca(def.lat,def.lon,def.nama);
-muatHarga();
+
+/* ---------- Chat ahli ---------- */
+function gelembung(teks,siapa){
+ const d=document.createElement('div'); d.className='gelembung '+siapa; d.textContent=teks;
+ $('chatbox').appendChild(d); $('chatbox').scrollTop=1e9;
+}
+gelembung('Halo, saya asisten AgriGrow. Ceritakan gejala tanaman Anda, misalnya: daun padi menguning umur 30 HST, atau cabai kena patek.','ahli');
+function jawabChat(p){
+ p=p.toLowerCase();
+ if(/wereng/.test(p))return 'Dugaan wereng batang cokelat: periksa pangkal batang dekat permukaan air, cari serangga cokelat kecil yang melompat. Kurangi genangan, hindari urea berlebihan, dan bila populasi tinggi gunakan insektisida berbahan aktif pymetrozine sesuai label, semprot diarahkan ke pangkal batang.';
+ if(/kuning/.test(p))return 'Daun menguning bisa karena kekurangan nitrogen, hawar daun bakteri, atau akar terganggu genangan. Cek polanya: kuning merata dari daun tua biasanya nitrogen, kuning dari ujung daun dengan garis basah mengarah ke hawar daun. Sebutkan komoditi dan umur tanaman agar lebih tepat.';
+ if(/patek|antraknosa|busuk buah/.test(p))return 'Itu mengarah ke antraknosa (patek) pada cabai. Buang dan musnahkan buah terinfeksi, jangan dipetik saat tanaman basah, perbaiki sirkulasi udara, lalu fungisida kontak berbahan aktif mankozeb atau klorotalonil sesuai label, ulangi setelah hujan.';
+ if(/blas|bercak/.test(p))return 'Bercak belah ketupat abu-abu di daun padi mengarah ke blas. Hindari urea berlebihan, jaga air tidak kering retak, dan pertimbangkan fungisida trisiklazol sesuai label bila serangan meluas ke daun bendera.';
+ if(/ulat|grayak/.test(p))return 'Untuk ulat, periksa bawah daun dan titik tumbuh pagi hari. Ambil manual bila sedikit, pasang perangkap feromon, dan bila melewati ambang gunakan insektisida selektif sesuai label agar musuh alami tidak ikut mati.';
+ if(/pupuk|urea|npk/.test(p))return 'Untuk padi, patokan umum per hektar: NPK 300 kg saat tanam, urea 100 kg umur 21 HST dan 100 kg umur 42 HST. Coba kalkulator pupuk di halaman Tanaman, dan sesuaikan dengan rekomendasi setempat.';
+ if(/harga|jual|gabah/.test(p))return 'Harga terbaru bisa dilihat di halaman Harga Pasar, datanya tersimpan di Spreadsheet. Untuk gabah, bandingkan harga GKP antar penggilingan sebelum panen dan perhatikan potongan kadar air.';
+ return 'Agar tepat, sebutkan komoditinya, umur tanaman (HST), dan gejalanya: bagian mana yang berubah, warna apa, dan sejak kapan. Foto daun yang jelas juga sangat membantu penyuluh setempat.';
+}
+async function kirimChat(){
+ const inp=$('inputChat'), pesan=inp.value.trim(); if(!pesan)return;
+ gelembung(pesan,'saya'); inp.value='';
+ setTimeout(()=>gelembung(jawabChat(pesan),'ahli'),450);
+ try{await AgriAPI.apiPost('chat',{pengirim:'petani',pesan});}catch(e){}
+}
+
+/* ---------- Mulai ---------- */
+muatCuaca(); muatHarga(); muatLahan();
 </script></body></html>

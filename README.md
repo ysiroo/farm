@@ -27,7 +27,7 @@ backend-gas/Code.gs         backend Google Apps Script
 > kalau tidak, URL lama tetap menjalankan kode lama.
 
 ## Langkah 2 — Hubungkan frontend
-Edit `config.js`, ganti `TEMPEL_URL_GAS_DISINI` dengan URL `/exec` tadi.
+config.js sudah terisi URL GAS dan lokasi default Glenmore, Banyuwangi (-8.435988, 114.216103). Ganti hanya bila deploy ulang.
 
 ## Langkah 3 — Hosting GitHub Pages
 Cara A, tanpa git (paling mudah):
